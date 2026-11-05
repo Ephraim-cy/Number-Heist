@@ -252,7 +252,7 @@ public class SessionStats {
                     String.valueOf(powerUpInventory.getOrDefault(pu, 0)));
             }
             try (FileWriter fw = new FileWriter(STATS_FILE)) {
-                props.store(fw, "Number Guessing Game - Player Stats");
+                props.store(fw, "Number Heist Game - Player Stats");
             }
         } catch (Exception ignored) {}
     }

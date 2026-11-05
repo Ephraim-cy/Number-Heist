@@ -1,5 +1,5 @@
 @echo off
-echo Starting Number Guessing Game...
+echo Starting Number Heist Game...
 java -Dsun.java2d.uiScale.enabled=true -Dawt.useSystemAAFontSettings=on -Dswing.aatext=true -cp "out;lib\svgSalamander.jar" Main
 if %errorlevel% neq 0 (
     echo.

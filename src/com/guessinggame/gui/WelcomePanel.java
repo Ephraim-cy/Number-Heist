@@ -29,7 +29,7 @@ public class WelcomePanel extends JPanel {
         titleBar.setBackground(UIConstants.PRIMARY);
         titleBar.setBorder(new EmptyBorder(18, 24, 14, 24));
 
-        JLabel titleLbl = new JLabel("Number Guessing Game");
+        JLabel titleLbl = new JLabel("Number Heist");
         titleLbl.setFont(UIConstants.FONT_TITLE);
         titleLbl.setForeground(Color.WHITE);
 

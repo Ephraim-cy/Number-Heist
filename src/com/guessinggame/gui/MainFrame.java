@@ -25,7 +25,7 @@ public class MainFrame extends JFrame {
     private GamePanel    game;
 
     public MainFrame() {
-        super("Number Guessing Game");
+        super("Number Heist Game");
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setSize(760, 620);
         setMinimumSize(new Dimension(660, 540));
