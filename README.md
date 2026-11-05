@@ -15,6 +15,20 @@ A polished number-guessing game built with Java Swing, with four difficulty leve
 
 </div>
 
+## 📸 Screenshots
+
+| Main Menu | Gameplay |
+|-----------|----------|
+| 
+
+![Main menu](docs/menu.jpg)
+
+ | 
+
+![Gameplay](docs/gameplay.jpg)
+
+ |
+
 ---
 
 ## ✨ Features
