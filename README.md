@@ -17,19 +17,9 @@ A polished number-guessing game built with Java Swing, with four difficulty leve
 
 ## 📸 Screenshots
 
-| Main Menu | Gameplay |
-|-----------|----------|
-| 
-
 ![Main menu](docs/menu.jpg)
 
- | 
-
-![Gameplay](docs/gameplay.jpg)
-
- |
-
----
+![Gameplay](docs/gameplay.png)
 
 ## ✨ Features
 
@@ -159,7 +149,7 @@ Number-Heist/
 
 ## 🙌 Credits
 
-Number Heist started as a school project, *Number Guessing Game*, created with Abel. It was extended with new levels, stakes, and power-ups by YOUR_NAME.
+Number Heist started as a school project, *Number Heist Game*, created with Abel. It was extended with new levels, stakes, and power-ups by YOUR_NAME.
 
 ## 👤 Author
 

@@ -1,5 +1,5 @@
 @echo off
-echo Compiling Number Guessing Game...
+echo Compiling Number Heist Game...
 echo.
 
 if not exist "lib\svgSalamander.jar" (

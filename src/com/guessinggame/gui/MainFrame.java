@@ -14,6 +14,7 @@ public class MainFrame extends JFrame {
 
     private static final String CARD_WELCOME = "WELCOME";
     private static final String CARD_GAME    = "GAME";
+    private static final String CARD_INTRO   = "INTRO";
 
     private final CardLayout   cards = new CardLayout();
     private final JPanel       root  = new JPanel(cards);
@@ -41,7 +42,8 @@ public class MainFrame extends JFrame {
         root.add(welcome, CARD_WELCOME);
         setContentPane(root);
         
-        cards.show(root, CARD_WELCOME);
+        root.add(new IntroSequencePanel(this), CARD_INTRO);
+        cards.show(root, CARD_INTRO);
     }
 
     /**
@@ -65,6 +67,10 @@ public class MainFrame extends JFrame {
         root.repaint();
         cards.show(root, CARD_GAME);
     }
+        /** Called by the intro when it finishes; moves on to the main menu. */
+public void completeIntro() {
+    showWelcome();
+}
 
     /** Returns to the welcome screen, rebuilding it so stats refresh instantly. */
     public void showWelcome() {
