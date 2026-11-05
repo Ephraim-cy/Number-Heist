@@ -6,21 +6,11 @@
 
 A polished number-guessing game built with Java Swing, with four difficulty levels, a countdown timer, power-ups, and a risk/reward streak system.
 
-
-
 ![Java](https://img.shields.io/badge/Java-8%2B-orange?logo=openjdk&logoColor=white)
-
-
-
 
 ![GUI](https://img.shields.io/badge/GUI-Swing-blue)
 
-
-
-
 ![Platform](https://img.shields.io/badge/Platform-Windows%20%7C%20macOS%20%7C%20Linux-lightgrey)
-
-
 
 </div>
 
@@ -44,7 +34,7 @@ A polished number-guessing game built with Java Swing, with four difficulty leve
 The secret number is always random. What changes is **how much help you get** finding it.
 
 | Level | Range | Guesses | Help you get | Score |
-|-------|-------|---------|--------------|-------|
+| ------- | ------- | --------- | -------------- | ------- |
 | 🟢 Beginner | 1–50 | 15 | Warm/cold hints, range text, number line | ×1 |
 | 🟡 Medium | 1–100 | 10 | Warm/cold hints, range text | ×2 |
 | 🟠 Hard | 1–500 | 9 | Range text only | ×3 |
@@ -53,7 +43,7 @@ The secret number is always random. What changes is **how much help you get** fi
 ### Stakes: lives and win streak
 
 | Mechanic | How it works |
-|----------|--------------|
+| ---------- | -------------- |
 | ❤️ **Lives** | You start each run with **5 lives**. Every loss costs one: too many wrong guesses, the timer running out on your last guess, or abandoning a game. Lose them all and the run resets. |
 | 🔥 **Win streak** | Each consecutive win raises your score multiplier by **+0.5**, from ×1.0 up to a **×5.0** cap. One loss resets it to zero. |
 | 💚 **Streak bonus** | Every **3 wins** in a row earns **+1 life** back (max 5). |
@@ -65,7 +55,7 @@ Your lives and streak are always visible on the in-game stakes bar and the main 
 Winning a game grants a random power-up (hold up to 2 of each). If your inventory is empty when you start a game, you get one free pick.
 
 | Power-up | Effect |
-|----------|--------|
+| ---------- | -------- |
 | ✂️ **Cut** | Eliminates the wrong half of the remaining range (always safe) |
 | 🛡 **Shield** | Your next wrong guess won't cost a turn |
 | 👀 **Peek** | Reveals whether the secret number is odd or even |
