@@ -231,6 +231,8 @@ public class GamePanel extends JPanel {
         tfGuess.setFont(new Font("Segoe UI", Font.BOLD, 20));
         tfGuess.setHorizontalAlignment(JTextField.CENTER);
         tfGuess.setBackground(UIConstants.INPUT_BG);
+        tfGuess.setForeground(UIConstants.HINT_FG);
+        tfGuess.setCaretColor(UIConstants.HINT_FG);
         tfGuess.setBorder(BorderFactory.createCompoundBorder(
             BorderFactory.createLineBorder(UIConstants.BORDER_COLOR, 2),
             BorderFactory.createEmptyBorder(8, 14, 8, 14)

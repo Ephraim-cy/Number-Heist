@@ -85,7 +85,7 @@ public class WelcomePanel extends JPanel {
             " Wins also grant <b>Power-Ups</b> (Cut, Shield, Peek, Freeze).</center></html>"
         );
         howLbl.setFont(UIConstants.FONT_SMALL);
-        howLbl.setForeground(new Color(90, 50, 120));
+        howLbl.setForeground(UIConstants.TEXT_MUTED);
         howLbl.setHorizontalAlignment(SwingConstants.CENTER);
         howLbl.setBorder(new EmptyBorder(6, 30, 6, 30));
 
@@ -109,8 +109,12 @@ public class WelcomePanel extends JPanel {
         applyIcon(btnExit, "exit.svg");
         btnExit.addActionListener(e -> System.exit(0));
 
+        JButton btnSettings = actionButton("  Settings  ", UIConstants.PRIMARY, Color.WHITE);
+        btnSettings.addActionListener(e -> SettingsDialog.show(frame, stats));
+
         JPanel exitRow = new JPanel(new FlowLayout(FlowLayout.RIGHT, 20, 6));
         exitRow.setBackground(UIConstants.BACKGROUND);
+        exitRow.add(btnSettings);
         exitRow.add(btnReset);
         exitRow.add(btnExit);
 
@@ -128,7 +132,7 @@ public class WelcomePanel extends JPanel {
 
     private JPanel buildLevelCard(Level lv) {
         JPanel card = new JPanel(new BorderLayout(12, 0));
-        card.setBackground(Color.WHITE);
+        card.setBackground(UIConstants.CARD_BG);
         card.setBorder(BorderFactory.createCompoundBorder(
             BorderFactory.createMatteBorder(0, 6, 0, 0, lv.getColor()),
             BorderFactory.createCompoundBorder(
@@ -159,7 +163,7 @@ public class WelcomePanel extends JPanel {
         // Combined range + guess count line
         JLabel rangeLbl = new JLabel(lv.getRangeLabel());
         rangeLbl.setFont(UIConstants.FONT_BOLD);
-        rangeLbl.setForeground(new Color(80, 40, 110));
+        rangeLbl.setForeground(UIConstants.HINT_FG);
         rangeLbl.setAlignmentX(Component.LEFT_ALIGNMENT);
 
         // Per-level best score (only shown if the player has won at this level)
@@ -204,7 +208,7 @@ public class WelcomePanel extends JPanel {
 
         card.addMouseListener(new MouseAdapter() {
             @Override public void mouseEntered(MouseEvent e) { card.setBackground(UIConstants.CARD_HOVER); }
-            @Override public void mouseExited (MouseEvent e) { card.setBackground(Color.WHITE);            }
+            @Override public void mouseExited (MouseEvent e) { card.setBackground(UIConstants.CARD_BG);            }
             @Override public void mouseClicked(MouseEvent e) { frame.startGame(lv);                        }
         });
 

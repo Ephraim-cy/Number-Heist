@@ -38,12 +38,17 @@ public class MainFrame extends JFrame {
         // Save stats cleanly whenever the JVM exits (window close, System.exit, etc.)
         Runtime.getRuntime().addShutdownHook(new Thread(stats::saveToFile));
 
+        UIConstants.applyTheme(stats.getThemeMode(), stats.getCustomColor());
         welcome = new WelcomePanel(this, stats);
         root.add(welcome, CARD_WELCOME);
         setContentPane(root);
-        
-        root.add(new IntroSequencePanel(this), CARD_INTRO);
-        cards.show(root, CARD_INTRO);
+
+        if (stats.isIntroSeen()) {
+            cards.show(root, CARD_WELCOME);
+        } else {
+            root.add(new IntroSequencePanel(this), CARD_INTRO);
+            cards.show(root, CARD_INTRO);
+        }
     }
 
     /**
@@ -69,6 +74,7 @@ public class MainFrame extends JFrame {
     }
         /** Called by the intro when it finishes; moves on to the main menu. */
 public void completeIntro() {
+    stats.setIntroSeen(true);
     showWelcome();
 }
 

@@ -11,17 +11,21 @@ public final class UIConstants {
     private UIConstants() {}
 
     // ── Colours ───────────────────────────────────────────────────────────
-    public static final Color PRIMARY      = new Color( 74,  20, 140); // deep purple
-    public static final Color PRIMARY_DARK = new Color( 49,  27,  77); // darker purple (stats bar)
-    public static final Color SECONDARY    = new Color(245, 127,  23); // amber
-    public static final Color BACKGROUND   = new Color(237, 231, 246); // light lavender
-    public static final Color SUCCESS      = new Color(  0, 105,  92); // dark teal  (win)
-    public static final Color WARNING      = new Color(191,  54,  12); // deep orange (low guesses)
-    public static final Color DANGER       = new Color(183,  28,  28); // red        (last guess / loss)
-    public static final Color CARD_HOVER   = new Color(243, 229, 255); // hover highlight
-    public static final Color BORDER_COLOR = new Color(206, 147, 216); // light purple border
-    public static final Color INPUT_BG     = new Color(253, 246, 255); // near-white with purple tint
-    public static final Color HINT_FG      = new Color( 55,  10, 100); // dark purple for hint text
+      public static final Color PRIMARY      = new Color( 74,  20, 140); // deep purple
+      public static final Color PRIMARY_DARK = new Color( 49,  27,  77); // darker purple (stats bar)
+      public static final Color SECONDARY    = new Color(245, 127,  23); // amber
+      public static final Color SUCCESS      = new Color(  0, 105,  92); // dark teal  (win)
+      public static final Color WARNING      = new Color(191,  54,  12); // deep orange (low guesses)
+      public static final Color DANGER       = new Color(183,  28,  28); // red        (last guess / loss)
+
+   // Theme colors: these change with Light / Dark / System / Custom
+      public static Color BACKGROUND   = new Color(237, 231, 246);
+      public static Color CARD_BG      = Color.WHITE;
+      public static Color CARD_HOVER   = new Color(243, 229, 255);
+      public static Color BORDER_COLOR = new Color(206, 147, 216);
+      public static Color INPUT_BG     = new Color(253, 246, 255);
+      public static Color HINT_FG      = new Color( 55,  10, 100);
+      public static Color TEXT_MUTED   = new Color( 90,  50, 120);
 
     // ── Fonts ─────────────────────────────────────────────────────────────
     public static final Font FONT_TITLE  = new Font("Segoe UI", Font.BOLD,  26);
@@ -36,6 +40,55 @@ public final class UIConstants {
     // ── Sizes ─────────────────────────────────────────────────────────────
     public static final int FIELD_H    = 36;
     public static final int ROW_HEIGHT = 26;
+
+    // ── Theme switching ───────────────────────────────────────────────────
+/** mode: LIGHT, DARK, SYSTEM or CUSTOM. Screens must be rebuilt afterwards. */
+public static void applyTheme(String mode, int customRgb) {
+    if ("SYSTEM".equals(mode)) mode = systemIsDark() ? "DARK" : "LIGHT";
+
+    if ("DARK".equals(mode)) {
+        setPalette(new Color(22, 16, 34), new Color(40, 31, 60), new Color(58, 46, 88),
+                   new Color(96, 72, 140), new Color(52, 42, 78),
+                   new Color(235, 228, 250), new Color(190, 176, 220));
+    } else if ("CUSTOM".equals(mode)) {
+        Color bg = new Color(customRgb);
+        boolean dark = (0.299 * bg.getRed() + 0.587 * bg.getGreen() + 0.114 * bg.getBlue()) < 128;
+        Color card = dark ? blend(bg, Color.WHITE, 0.08) : blend(bg, Color.WHITE, 0.65);
+        setPalette(bg, card,
+                   dark ? blend(bg, Color.WHITE, 0.16) : blend(bg, Color.WHITE, 0.30),
+                   blend(bg, dark ? Color.WHITE : Color.BLACK, 0.25),
+                   card,
+                   dark ? new Color(235, 228, 250) : new Color(40, 25, 70),
+                   dark ? new Color(190, 176, 220) : new Color(90, 60, 120));
+    } else {   // LIGHT = the original look
+        setPalette(new Color(237, 231, 246), Color.WHITE, new Color(243, 229, 255),
+                   new Color(206, 147, 216), new Color(253, 246, 255),
+                   new Color(55, 10, 100), new Color(90, 50, 120));
+    }
+}
+
+private static void setPalette(Color bg, Color card, Color hover, Color border,
+                               Color input, Color hint, Color muted) {
+    BACKGROUND = bg; CARD_BG = card; CARD_HOVER = hover; BORDER_COLOR = border;
+    INPUT_BG = input; HINT_FG = hint; TEXT_MUTED = muted;
+}
+
+private static Color blend(Color a, Color b, double t) {
+    return new Color((int) (a.getRed()   + (b.getRed()   - a.getRed())   * t),
+                     (int) (a.getGreen() + (b.getGreen() - a.getGreen()) * t),
+                     (int) (a.getBlue()  + (b.getBlue()  - a.getBlue())  * t));
+}
+
+/** Reads Windows' "apps use light theme" setting; false if it can't be read. */
+private static boolean systemIsDark() {
+    try {
+        Process p = new ProcessBuilder("reg", "query",
+            "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize",
+            "/v", "AppsUseLightTheme").redirectErrorStream(true).start();
+        String out = new String(p.getInputStream().readAllBytes());
+        return out.contains("0x0");
+    } catch (Exception e) { return false; }
+}
 
     // ── DPI scale detection ───────────────────────────────────────────────
     private static final double SCALE = detectScale();

@@ -47,6 +47,10 @@ public class SessionStats {
     private int lives       = START_LIVES;  // current run's remaining lives
     private int winStreak   = 0;            // consecutive wins (resets on any loss)
     private int bestStreak  = 0;            // longest streak ever reached (persistent trophy)
+    private String  themeMode   = "LIGHT";    // LIGHT, DARK, SYSTEM, CUSTOM
+    private int     customColor = 0xF3EEFA;   // used when themeMode is CUSTOM
+    private boolean musicOn     = true;
+    private boolean introSeen   = false;
 
     /** Best score achieved per level (absent key = no wins yet on that level). */
     private final Map<Level, Integer> bestScoreByLevel = new EnumMap<>(Level.class);
@@ -203,6 +207,14 @@ public class SessionStats {
             saveToFile();
         }
     }
+     public String  getThemeMode()          { return themeMode; }
+     public void    setThemeMode(String m)  { themeMode = m;   saveToFile(); }
+     public int     getCustomColor()        { return customColor; }
+     public void    setCustomColor(int rgb) { customColor = rgb; saveToFile(); }
+     public boolean isMusicOn()             { return musicOn; }
+     public void    setMusicOn(boolean on)  { musicOn = on;    saveToFile(); }
+     public boolean isIntroSeen()           { return introSeen; }
+     public void    setIntroSeen(boolean s) { introSeen = s;   saveToFile(); }
 
     // ── Queries ───────────────────────────────────────────────────────────
 
@@ -243,6 +255,10 @@ public class SessionStats {
             props.setProperty("lives",       String.valueOf(lives));
             props.setProperty("winStreak",   String.valueOf(winStreak));
             props.setProperty("bestStreak",  String.valueOf(bestStreak));
+            props.setProperty("themeMode",   themeMode);
+            props.setProperty("customColor", String.valueOf(customColor));
+            props.setProperty("musicOn",     String.valueOf(musicOn));
+            props.setProperty("introSeen",   String.valueOf(introSeen));
             for (Level lv : Level.values()) {
                 props.setProperty("best." + lv.name(),
                     String.valueOf(bestScoreByLevel.getOrDefault(lv, 0)));
@@ -288,6 +304,10 @@ public class SessionStats {
                 int count = Integer.parseInt(props.getProperty("pu." + pu.name(), "0"));
                 if (count > 0) s.powerUpInventory.put(pu, Math.min(count, PowerUp.MAX_HELD));
             }
+            s.themeMode   = props.getProperty("themeMode", "LIGHT");
+            s.customColor = Integer.parseInt(props.getProperty("customColor", String.valueOf(0xF3EEFA)));
+            s.musicOn     = Boolean.parseBoolean(props.getProperty("musicOn", "true"));
+            s.introSeen   = Boolean.parseBoolean(props.getProperty("introSeen", "false"));
         } catch (Exception ignored) {}   // file missing on first run — use defaults
         return s;
     }

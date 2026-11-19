@@ -55,6 +55,11 @@ public class IntroSequencePanel extends JPanel {
             repaint();
         });
         
+    JButton btnSkip = new JButton("Skip >>");
+         btnSkip.setBounds(560, 15, 90, 30);
+         btnSkip.addActionListener(e -> { animTimer.stop(); frame.completeIntro(); });
+         this.add(btnSkip);
+
         startSequence();
     }
 
@@ -92,10 +97,12 @@ public class IntroSequencePanel extends JPanel {
         btnLetsGo.setVisible(false);
         SoundPlayer.play("launch_voiceover.wav"); // Audio: "Trust your instincts..."
         // The game launch hook is triggered after the voiceover length (approx 4s)
-        new Timer(4000, e -> {
-            animTimer.stop();
-            frame.completeIntro(); 
-        }).start();
+    Timer launchTimer = new Timer(4000, e -> {
+        animTimer.stop();
+        frame.completeIntro();
+    });
+    launchTimer.setRepeats(false);
+    launchTimer.start();
     }
 
     @Override
