@@ -149,7 +149,7 @@ Number-Heist/
 
 ## 🙌 Credits
 
-Number Heist started as a school project, *Number Heist Game*, created with Abel. It was extended with new levels, stakes, and power-ups by YOUR_NAME.
+Number Heist started as a school project, *Number Heist Game*, created with Abel. It was extended with new levels, stakes, and power-ups by Ephrem.
 
 ## 👤 Author
 
